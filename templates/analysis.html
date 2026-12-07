@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Handover analysis — VELTRIA{% endblock %}
+{% block page_heading %}Handover analysis{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">✦ INTELLIGENCE & CONTINUITY</span><h1>Handover analysis</h1><p>Review of <b>{{ h.title }}</b>.</p></div><a class="btn btn-outline-dark" href="{{ url_for('handover_detail', handover_id=h.id) }}">← Back to handover</a></div>
+<div class="panel analysis-panel"><div class="analysis-label">VELTRIA REVIEW</div><div class="analysis-content">{{ result }}</div><p class="small-note">AI-generated output can be incomplete or incorrect. Verify recommendations with the people responsible before acting. Do not enter passwords, private credentials or sensitive personal information into handover records.</p></div>
+{% endblock %}

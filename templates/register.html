@@ -1,0 +1,97 @@
+
+{% extends "auth.html" %}
+
+{% block title %}Create account — VELTRIA{% endblock %}
+
+{% block auth_label %}
+START WITH CONTINUITY
+{% endblock %}
+
+{% block auth_title %}
+Create your account.
+{% endblock %}
+
+{% block auth_subtitle %}
+Set up your workspace and start making knowledge transferable.
+{% endblock %}
+
+{% block auth_form %}
+
+<form method="POST" class="form-stack">
+
+    <!-- CSRF SECURITY TOKEN -->
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="name">Full name</label>
+    <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Your name"
+        required
+        maxlength="100"
+    >
+
+    <label for="email">Work or college email</label>
+    <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="you@organization.com"
+        required
+        autocomplete="email"
+    >
+
+    <label for="organization">Organization name</label>
+    <input
+        type="text"
+        id="organization"
+        name="organization"
+        placeholder="Organization / institution"
+    >
+
+    <label for="organization_type">Organization type</label>
+    <select id="organization_type" name="organization_type">
+        <option>Company</option>
+        <option>College</option>
+        <option>Technical Club</option>
+        <option>NGO</option>
+        <option>Startup</option>
+        <option>Government Department</option>
+        <option selected>Other</option>
+    </select>
+
+    <label for="role">Your role</label>
+    <select id="role" name="role">
+        <option>Member</option>
+        <option>Team Leader</option>
+        <option>Manager</option>
+        <option>Coordinator</option>
+        <option>Administrator</option>
+        <option>Student</option>
+        <option>Other</option>
+    </select>
+
+    <label for="password">Create password</label>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="At least 8 characters"
+        required
+        minlength="8"
+        autocomplete="new-password"
+    >
+
+    <button class="btn btn-gold w-100 mt-3" type="submit">
+        Create VELTRIA account ↗
+    </button>
+
+</form>
+
+<p class="auth-switch">
+    Already have an account?
+    <a href="{{ url_for('login') }}">Sign in</a>
+</p>
+
+{% endblock %}

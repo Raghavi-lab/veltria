@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — VELTRIA{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">KNOWLEDGE TRANSFERS</span><h1>{{ page_title }}</h1><p>{{ page_note }}</p></div>{% if page_title == 'My handovers' %}<a class="btn btn-gold" href="{{ url_for('create_handover') }}">＋ New handover</a>{% endif %}</div>
+<div class="panel list-panel">{% for h in handovers %}<a class="handover-row" href="{{ url_for('handover_detail', handover_id=h.id) }}"><div class="row-symbol">{{ h.title[:1]|upper }}</div><div class="row-main"><strong>{{ h.title }}</strong><small>{{ h.organization or 'Organization not specified' }} · Successor: {{ h.successor_email }}</small></div><span class="status status-{{ h.status|lower|replace(' ','-') }}">{{ h.status }}</span><span class="row-arrow">↗</span></a>{% else %}<div class="empty-state"><div>◇</div><h3>Nothing here yet.</h3><p>When a handover is created or shared with your account, it will appear here.</p></div>{% endfor %}</div>
+{% endblock %}

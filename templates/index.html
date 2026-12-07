@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}VELTRIA — Every transition deserves continuity{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-copy">
+    <div class="hero-pill"><span></span> THE FUTURE OF KNOWLEDGE TRANSFER</div>
+    <h1>When people move on,<br><em>knowledge moves forward.</em></h1>
+    <p class="hero-lead">A smarter way to capture responsibilities, transfer critical knowledge and keep every team moving — without missing a beat.</p>
+    <div class="hero-actions"><a class="btn btn-gold btn-lg" href="{{ url_for('register') }}">Start your handover <span>↗</span></a><a class="text-link" href="#platform">Explore the platform <span>↓</span></a></div>
+    <div class="hero-proof"><div class="proof-avatars"><b>R</b><b>A</b><b>M</b><b>+</b></div><span>Built for teams, institutions<br>and organizations of every size</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div><div class="floating-tag tag-top">✦ Knowledge continuity</div>
+    <div class="mock-window">
+      <div class="mock-top"><div class="mock-dots"><i></i><i></i><i></i></div><span>VELTRIA / Workspace</span><span>•••</span></div>
+      <div class="mock-body"><div class="mock-greeting">Good morning, Alex <span>✦</span></div><div class="mock-sub">Your knowledge continuity at a glance.</div>
+        <div class="mock-stats"><div><small>ACTIVE HANDOVERS</small><strong>08</strong><span class="green-text">↑ 2 this month</span></div><div><small>KNOWLEDGE ITEMS</small><strong>124</strong><span>Across 6 teams</span></div></div>
+        <div class="mock-card-head">Transfer overview <span>View all ↗</span></div>
+        <div class="mock-progress"><div class="progress-icon">↗</div><div class="progress-info"><b>Product Operations</b><small>Sarah → Jordan</small><div class="mini-bar"><i></i></div></div><strong>78%</strong></div>
+        <div class="mock-progress"><div class="progress-icon purple">◇</div><div class="progress-info"><b>Research & Insights</b><small>David → Morgan</small><div class="mini-bar"><i class="bar-purple"></i></div></div><strong>46%</strong></div>
+        <div class="mock-bottom"><span>✓ Everything in one place</span><span>Secure workspace</span></div>
+      </div>
+    </div><div class="floating-tag tag-bottom">✓ Transfer confirmed</div>
+  </div>
+</section>
+<section class="trust-strip"><span>ONE CONTINUOUS WORKFLOW FOR</span><b>COMPANIES</b><b>UNIVERSITIES</b><b>STARTUPS</b><b>NGOs</b><b>PUBLIC SECTOR</b></section>
+<section class="section-wrap" id="platform"><div class="section-heading"><span class="eyebrow">THE CONTINUITY PLATFORM</span><h2>Everything that matters.<br><em>Nothing left behind.</em></h2><p>VELTRIA turns scattered knowledge into a structured, trackable handover experience.</p></div>
+<div class="feature-grid">
+  <article class="feature-card feature-dark"><div class="feature-icon">✧</div><span class="feature-kicker">01 / CAPTURE</span><h3>Capture the<br>unwritten knowledge.</h3><p>Document responsibilities, workflows, project context, contacts and the details that usually live only in someone's head.</p><div class="feature-art capture-art"><span>Responsibilities</span><span>Project context</span><span>Key contacts</span><span>+ more knowledge</span></div></article>
+  <article class="feature-card"><div class="feature-icon">⇄</div><span class="feature-kicker">02 / TRANSFER</span><h3>A handover with<br>clear ownership.</h3><p>Assign a successor, share resources, track open tasks and let the next person review before accepting.</p><div class="transfer-art"><div>Outgoing owner <b>→</b> Successor</div><small>Review · Feedback · Acceptance</small></div></article>
+  <article class="feature-card"><div class="feature-icon">⌁</div><span class="feature-kicker">03 / CONTINUE</span><h3>Keep momentum<br>after the transition.</h3><p>See pending work, dependencies, deadlines and handover history in one reliable workspace.</p><div class="continuity-art"><span>Task progress</span><div class="continuity-line"><i></i></div><span>Continuity maintained</span></div></article>
+</div></section>
+<section class="statement-band" id="how"><div><span class="eyebrow">A BETTER WAY TO PASS IT ON</span><h2>People change.<br><em>Progress shouldn't stop.</em></h2></div><p>From a graduating student leader to a departing project manager, VELTRIA gives every transition a process — and every successor a stronger starting point.</p></section>
+<section class="section-wrap steps-section"><div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2>From handover to <em>head start.</em></h2></div><div class="steps-grid"><div><b>01</b><h3>Capture</h3><p>Record the role, responsibilities, tasks, dependencies and resources.</p></div><div><b>02</b><h3>Review</h3><p>Use the completeness review to identify missing or unclear information.</p></div><div><b>03</b><h3>Transfer</h3><p>Send the handover securely to the designated successor.</p></div><div><b>04</b><h3>Continue</h3><p>The successor reviews, asks questions and accepts the transfer.</p></div></div></section>
+<section class="cta-section"><span class="eyebrow">MAKE EVERY TRANSITION COUNT</span><h2>Don't let valuable knowledge<br>walk out the door.</h2><a class="btn btn-gold btn-lg" href="{{ url_for('register') }}">Build continuity with VELTRIA ↗</a></section>
+{% endblock %}

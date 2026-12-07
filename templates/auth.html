@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-side"><span class="eyebrow">VELTRIA / KNOWLEDGE CONTINUITY</span><h1>Make every<br>transition a<br><em>stronger beginning.</em></h1><p>Bring responsibilities, resources and institutional knowledge together — so the next person can move forward with confidence.</p><div class="auth-side-note">“Every transition deserves continuity.”</div></div>
+<div class="auth-card"><a class="back-link" href="{{ url_for('home') }}">← Back to home</a><div class="auth-heading"><span class="eyebrow">{% block auth_label %}WELCOME{% endblock %}</span><h2>{% block auth_title %}Sign in to VELTRIA{% endblock %}</h2><p>{% block auth_subtitle %}Continue where your team left off.{% endblock %}</p></div>{% block auth_form %}{% endblock %}</div></section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Knowledge library — VELTRIA{% endblock %}
+{% block page_heading %}Knowledge library{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">CENTRALIZED KNOWLEDGE</span><h1>Knowledge library</h1><p>Resources shared through your accessible handovers.</p></div></div>
+<div class="panel list-panel">{% for r in resources %}<div class="resource-row"><span class="resource-icon">▤</span><div><b>{{ r.title }}</b><small>{{ r.handover.title }} · {{ r.resource_type }}</small></div>{% if r.resource_type == 'File' %}<a href="{{ url_for('download_upload', filename=r.location) }}">Download ↗</a>{% else %}<a href="{{ r.location }}" target="_blank" rel="noopener">Open ↗</a>{% endif %}</div>{% else %}<div class="empty-state"><div>▤</div><h3>Your shared knowledge will live here.</h3><p>Add resource links and documents inside a handover to build your library.</p></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,233 @@
+
+{% extends "base.html" %}
+{% block title %}{{ h.title }} — VELTRIA{% endblock %}
+{% block page_heading %}Handover workspace{% endblock %}
+{% block content %}
+
+<div class="detail-head">
+    <div>
+        <a class="back-link" href="{{ url_for('dashboard') }}">← Workspace</a>
+        <span class="eyebrow">HANDOVER #{{ h.id }}</span>
+        <h1>{{ h.title }}</h1>
+        <p>{{ h.organization or 'Organization' }}{% if h.department %} · {{ h.department }}{% endif %} · Prepared by {{ h.owner.name }}</p>
+    </div>
+    <div class="detail-actions">
+        <span class="status status-{{ h.status|lower|replace(' ','-') }}">{{ h.status }}</span>
+        <a class="btn btn-outline-dark" href="{{ url_for('handover_report', handover_id=h.id) }}">↓ PDF report</a>
+    </div>
+</div>
+
+<div class="detail-metrics">
+    <div class="metric-box">
+        <small>COMPLETENESS REVIEW</small>
+        <strong>{{ score }}%</strong>
+        <div class="thin-bar"><i style="width:{{ score }}%"></i></div>
+    </div>
+    <div class="metric-box">
+        <small>TASK PROGRESS</small>
+        <strong>{{ progress }}%</strong>
+        <div class="thin-bar"><i style="width:{{ progress }}%"></i></div>
+    </div>
+    <div class="metric-box">
+        <small>SUCCESSOR</small>
+        <strong class="metric-email">{{ h.successor_email }}</strong>
+        <small>Assigned recipient</small>
+    </div>
+</div>
+
+<div class="detail-grid">
+<div class="detail-main">
+
+<section class="panel detail-panel">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">KNOWLEDGE RECORD</span>
+            <h2>Transfer information</h2>
+        </div>
+        <form method="post" action="{{ url_for('analyze_handover', handover_id=h.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-soft" type="submit">✦ Analyze handover</button>
+        </form>
+    </div>
+
+    {% for label, value in [('Responsibilities',h.responsibilities),('Current projects',h.current_projects),('Pending work',h.pending_work),('Important notes',h.important_notes),('Dependencies',h.dependencies),('Important contacts',h.important_contacts),('Procedures',h.procedures)] %}
+    <div class="knowledge-block">
+        <h4>{{ label }}</h4>
+        <p>{{ value or 'Not provided yet.' }}</p>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="panel detail-panel">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">ACTION TRACKER</span>
+            <h2>Tasks and deadlines</h2>
+        </div>
+        <span class="muted-count">{{ h.tasks|length }} tasks</span>
+    </div>
+
+    {% for task in h.tasks %}
+    <div class="task-row">
+        <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="task-check {% if task.completed %}checked{% endif %}" aria-label="Toggle task">
+                {% if task.completed %}✓{% endif %}
+            </button>
+        </form>
+        <div class="task-copy {% if task.completed %}task-done{% endif %}">
+            <b>{{ task.title }}</b>
+            <small>{{ task.description or 'No additional details' }}{% if task.deadline %} · Due {{ task.deadline.strftime('%d %b %Y') }}{% endif %}</small>
+        </div>
+        <span class="priority priority-{{ task.priority|lower }}">{{ task.priority }}</span>
+    </div>
+    {% else %}
+    <p class="muted">No tasks added yet.</p>
+    {% endfor %}
+
+    {% if h.owner_id == current_user.id and h.status in ['Draft','Changes Requested'] %}
+    <form method="post" action="{{ url_for('add_task', handover_id=h.id) }}" class="inline-add">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="title" placeholder="Add a pending task..." required>
+        <input type="date" name="deadline">
+        <select name="priority">
+            <option>Medium</option>
+            <option>High</option>
+            <option>Low</option>
+        </select>
+        <button class="btn btn-dark" type="submit">＋ Add</button>
+        <textarea name="description" placeholder="Optional task details" rows="2"></textarea>
+    </form>
+    {% endif %}
+</section>
+
+<section class="panel detail-panel">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">SHARED KNOWLEDGE</span>
+            <h2>Resources and documents</h2>
+        </div>
+    </div>
+
+    {% for r in h.resources %}
+    <div class="resource-row">
+        <span class="resource-icon">{% if r.resource_type == 'File' %}▧{% else %}↗{% endif %}</span>
+        <div>
+            <b>{{ r.title }}</b>
+            <small>{{ r.description or r.resource_type }}</small>
+        </div>
+        {% if r.resource_type == 'File' %}
+        <a href="{{ url_for('download_upload', filename=r.location) }}">Download</a>
+        {% else %}
+        <a href="{{ r.location }}" target="_blank" rel="noopener">Open ↗</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p class="muted">No resources shared yet.</p>
+    {% endfor %}
+
+    {% if h.owner_id == current_user.id and h.status in ['Draft','Changes Requested'] %}
+    <form method="post" action="{{ url_for('add_resource', handover_id=h.id) }}" class="resource-add">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="title" placeholder="Resource title" required>
+        <input name="location" placeholder="https://... or shared location" required>
+        <select name="resource_type">
+            <option>Link</option>
+            <option>Document reference</option>
+            <option>System</option>
+        </select>
+        <input name="description" placeholder="Short description">
+        <button class="btn btn-outline-dark" type="submit">Add resource</button>
+    </form>
+
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('upload_resource', handover_id=h.id) }}" class="upload-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Upload a document (PDF, Office, text or image; max 16 MB)</label>
+        <input type="file" name="file" required>
+        <button class="btn btn-soft" type="submit">Upload file</button>
+    </form>
+    {% endif %}
+</section>
+
+<section class="panel detail-panel">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">CONVERSATION</span>
+            <h2>Handover discussion</h2>
+        </div>
+    </div>
+
+    {% for c in h.comments|sort(attribute='created_at') %}
+    <div class="comment-row">
+        <div class="avatar small">{{ c.author.name[:1]|upper }}</div>
+        <div>
+            <b>{{ c.author.name }}</b>
+            <small>{{ c.created_at.strftime('%d %b %Y, %I:%M %p') }}</small>
+            <p>{{ c.message }}</p>
+        </div>
+    </div>
+    {% else %}
+    <p class="muted">No discussion yet. Use this space to clarify the transfer.</p>
+    {% endfor %}
+
+    <form method="post" action="{{ url_for('add_comment', handover_id=h.id) }}" class="comment-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea name="message" rows="2" placeholder="Ask a question or add context..." required></textarea>
+        <button class="btn btn-dark" type="submit">Post note</button>
+    </form>
+</section>
+
+</div>
+
+<aside class="detail-aside">
+
+<section class="panel checklist-panel">
+    <span class="eyebrow">CONTINUITY CHECK</span>
+    <h3>Completeness</h3>
+    <div class="score-ring"><strong>{{ score }}%</strong></div>
+
+    {% for label, done in checklist.items() %}
+    <div class="check-row">
+        <span class="{% if done %}check-yes{% else %}check-no{% endif %}">
+            {% if done %}✓{% else %}○{% endif %}
+        </span>
+        {{ label }}
+    </div>
+    {% endfor %}
+
+    <p class="small-note">This checklist checks whether key sections have content. Review the quality and accuracy with your team.</p>
+</section>
+
+{% if h.owner_id == current_user.id and h.status in ['Draft','Changes Requested'] %}
+<section class="panel action-panel">
+    <h3>Ready to transfer?</h3>
+    <p>Once required knowledge is recorded, send it to the successor for review.</p>
+    <form method="post" action="{{ url_for('submit_handover', handover_id=h.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-gold w-100" type="submit">Submit handover ↗</button>
+    </form>
+</section>
+{% endif %}
+
+{% if h.owner_id != current_user.id and h.status == 'Submitted' %}
+<section class="panel action-panel">
+    <h3>Your review</h3>
+    <p>Confirm the handover or request missing details from the owner.</p>
+
+    <form method="post" action="{{ url_for('accept_handover', handover_id=h.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-gold w-100" type="submit">Accept handover ✓</button>
+    </form>
+
+    <form method="post" action="{{ url_for('request_changes', handover_id=h.id) }}" class="mt-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea name="message" rows="3" placeholder="What needs clarification?" required></textarea>
+        <button class="btn btn-outline-dark w-100 mt-2" type="submit">Request changes</button>
+    </form>
+</section>
+{% endif %}
+
+</aside>
+</div>
+
+{% endblock %}

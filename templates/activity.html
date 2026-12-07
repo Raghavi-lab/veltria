@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Activity history — VELTRIA{% endblock %}
+{% block page_heading %}Activity history{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">ACCOUNTABILITY</span><h1>Activity history</h1><p>A timeline of your actions in VELTRIA.</p></div></div>
+<div class="panel list-panel">{% for item in items %}<div class="activity-row"><span class="activity-dot"></span><div><b>{{ item.action }}</b><small>{{ item.created_at.strftime('%d %b %Y · %I:%M %p') }}</small></div></div>{% else %}<div class="empty-state"><h3>No activity recorded yet.</h3><p>Your actions will appear here as you use the workspace.</p></div>{% endfor %}</div>
+{% endblock %}

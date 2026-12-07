@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create handover — VELTRIA{% endblock %}
+
+{% block page_heading %}Create a handover{% endblock %}
+
+{% block content %}
+
+<div class="form-page-head">
+    <span class="eyebrow">STRUCTURE THE KNOWLEDGE</span>
+    <h1>Start a new handover.</h1>
+    <p>Capture the context your successor needs to continue with confidence.</p>
+</div>
+
+<form method="POST" class="panel form-panel">
+
+    <!-- CSRF SECURITY TOKEN -->
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-section-title">
+        <span>01</span>
+        <div>
+            <h3>Transfer details</h3>
+            <p>Identify the role and the person receiving the handover.</p>
+        </div>
+    </div>
+
+    <div class="form-grid">
+
+        <div class="field full">
+            <label>Handover title *</label>
+            <input name="title" required placeholder="e.g. Student Technical Club — President Transition">
+        </div>
+
+        <div class="field">
+            <label>Organization</label>
+            <input name="organization" value="{{ current_user.organization }}" placeholder="Organization name">
+        </div>
+
+        <div class="field">
+            <label>Department / team</label>
+            <input name="department" placeholder="e.g. Engineering, Events, Finance">
+        </div>
+
+        <div class="field">
+            <label>Outgoing role</label>
+            <input name="outgoing_role" value="{{ current_user.role }}" placeholder="Role being transferred">
+        </div>
+
+        <div class="field">
+            <label>Successor email *</label>
+            <input type="email" name="successor_email" required placeholder="successor@organization.com">
+        </div>
+
+    </div>
+
+    <div class="form-section-title">
+        <span>02</span>
+        <div>
+            <h3>Knowledge capture</h3>
+            <p>Share the information that should not be lost during the transition.</p>
+        </div>
+    </div>
+
+    <div class="form-grid">
+
+        <div class="field full">
+            <label>Core responsibilities *</label>
+            <textarea name="responsibilities" rows="4" required placeholder="List the recurring duties, decisions and ownership areas..."></textarea>
+        </div>
+
+        <div class="field">
+            <label>Current projects</label>
+            <textarea name="current_projects" rows="4" placeholder="Project status, milestones and context..."></textarea>
+        </div>
+
+        <div class="field">
+            <label>Pending work *</label>
+            <textarea name="pending_work" rows="4" required placeholder="What still needs to be done? Include deadlines..."></textarea>
+        </div>
+
+        <div class="field">
+            <label>Important notes *</label>
+            <textarea name="important_notes" rows="4" required placeholder="Lessons learned, risks, do's and don'ts..."></textarea>
+        </div>
+
+        <div class="field">
+            <label>Dependencies *</label>
+            <textarea name="dependencies" rows="4" required placeholder="Approvals, teams, systems or external dependencies..."></textarea>
+        </div>
+
+        <div class="field">
+            <label>Important contacts</label>
+            <textarea name="important_contacts" rows="3" placeholder="Names, roles and official contact channels. Do not include passwords."></textarea>
+        </div>
+
+        <div class="field">
+            <label>Procedures and workflows</label>
+            <textarea name="procedures" rows="3" placeholder="Steps, recurring schedules and process references..."></textarea>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <a class="btn btn-outline-dark" href="{{ url_for('dashboard') }}">Cancel</a>
+        <button class="btn btn-gold" type="submit">Save handover draft ↗</button>
+    </div>
+
+</form>
+
+{% endblock %}
